@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Delivery System</title>
+</head>
+<body>
+    <h1>Online Food Delivery System</h1>
+    <button onclick="loadRestaurants()">Load Restaurants</button>
+    <div id="result"></div>
+
+    <script>
+        async function loadRestaurants() {
+            try {
+                // Fetch JSON data
+                let response = await fetch("db.json");
+                let data = await response.json();
+
+                let output = "";
+                // Display restaurant details
+                data.forEach((r) => {
+                    output += "<h3>" + r.name + "</h3>";
+                    output += "Category: " + r.category + "<br>";
+                    output += "Location: " + r.location + "<br><br>";
+                });
+                document.getElementById("result").innerHTML = output;
+            }
+            catch(error) {
+                document.getElementById("result").innerHTML =
+                    "Error loading restaurant details";
+            }
+        }
+    </script>
+</body>
+</html>
